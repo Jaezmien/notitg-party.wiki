@@ -53,17 +53,13 @@ Same preparation as [setting up the server](#server-setup), either build the bin
 
 First, you'll need to scan your song directories. This will produce hashes that will be used to check if you have a song. **For confidentiality purposes, no identifiable information will be sent to the server.** An option to blacklist certain files or folders is available.
 
-Run the command once first.
-```console
-$ ./client-linux-amd64
-; You can assume how it goes in Windows, or if you're running from source.
-```
-This will produce a `blacklist.ini` that you can use to blacklist files and folders. The format is the same as the one in `Data/StepMania.ini` of NotITG.
-
-Next, you can start scanning your Songs folder.
+To start scanning your Songs folder, run the following command.
 ```console
 $ ./client-linux-amd64 --hash="<Insert path to your Songs/ folder>"
 ```
+> [!note]
+> If `blacklist.ini` is missing, the program will pause, create the file, and wait for your input before continuing with scanning the Songs folder.
+
 If it produces a `cache.db` file, then you have done it correctly.
 
 Now, you can start running the client.
