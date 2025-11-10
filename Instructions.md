@@ -45,7 +45,9 @@ C:\Users\user\Desktop> go run .
 
 If you want others to connect to your server, you can:
 1. Use your local IP (if playing on a local network)
-2. Use a tunneling service (Cloudflare Tunnels, ngrok, etc.)
+2. Use a tunneling service
+   - Cloudflare Tunnels (`cloudflared tunnel --url localhost:8080`)
+   - ngrok
 3. Use port forwarding with a static IP (unsafe)
 
 ## Client
@@ -65,6 +67,8 @@ If it produces a `cache.db` file, then you have done it correctly.
 Now, you can start running the client.
 ```console
 $ sudo ./client-linux-amd64 --username="Your Name" --server="http://your.server:8080"
+; example: Cloudflared Tunnel
+$ sudo ./client-linux-amd64 --username="Your Name" --server="https://four-random-words-here.trycloudflare.com"
 ```
 
 > [!note]
