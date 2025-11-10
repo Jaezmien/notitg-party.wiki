@@ -3,6 +3,8 @@
 # Setting up the program
 
 ## Theme
+Download the `notitg-party` repository as a `.zip`, or use `git clone` to create a local copy to your computer.
+
 Copy the `theme/` folder into your NotITG's `Themes/` folder, preferably renaming it to something more descriptive, like `simply-party`.
 
 Then, you can either switch to the theme using Simply Love's `Select Theme` option, or by editing `Data/GamePrefs.ini`.
