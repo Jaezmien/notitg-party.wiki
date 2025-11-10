@@ -95,7 +95,7 @@ Once a song has been picked, all players can press `UP` to get ready for the mat
 > If the motions, or song preview is annoying you, you can disable it within the `Options > Party Options` menu.
 
 ## Gameplay
-Once in-game, the current player leaderboard is shown on the top edge of the screen. The current user is indicated by the `Gold` color, and the player on the `Left` is the current highest scoring player.
+Once in-game, the current player leaderboard is shown on the top edge of the screen. The current user is indicated by the `Green` color, and the player with the `Gold` color (typically on the left-most side) is the current highest scoring player.
 
 > [!note]
 > The leaderboard can be disabled, or moved to the bottom of the screen within the `Options > Party Options` menu.
