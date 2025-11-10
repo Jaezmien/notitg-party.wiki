@@ -70,6 +70,11 @@ Now, you can start running the client.
 ```console
 $ sudo ./client-linux-amd64 --username="Your Name" --server="http://your.server:8080"
 ```
+
+> [!note]
+> This command will scan for every single process, and try to find NotITG by **matching against the default filename**.
+> If this program could not find NotITG (or your NotITG filename is different), use the `--deep` flag to force the program to scan against memory values, or `--pid` to directly indicate the program's process id.
+
 > [!warning]
 > In Linux, `sudo` is required for reading/writing memory. Make sure you trust the server you're connecting to.
 
