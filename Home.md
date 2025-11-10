@@ -1,1 +1,1 @@
-Welcome to the notitg-party wiki!
+🧹🐄 Hello! You're probably looking for the [Setup Guide](https://github.com/Jaezmien/notitg-party/wiki/Setup).
