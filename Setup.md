@@ -1,71 +1,108 @@
-"Short"(<-biggest lie in history) documentation on how to get notITG-party to work in multiplayer to play notITG with EVERYONE!, full guide:
-latest version as of writing this guide: a88723f3 (fixed localhost:port (127.0.0.1:port) to be 0.0.0.0:port to make it globally accessible)
-(some of this is also written in the README.md file but I will put a full guide to getting it to work here)
+🧹 Here's some tidier instructions! 🐄
 
-> If any questions come up or something does not work as intended, you can always message @ultraameise on Discord, I will reply when I have the time to
+# Setting up the program
 
-1. start by going to https://go.dev/ and downloading a version equal or higher than 1.24.0 and installing it fully (or updating any preexisting version)
-2. download and unzip the notitg-party-main folder
-3. open the unzipped folder
+## Theme
+Copy the `theme/` folder into your NotITG's `Themes/` folder, preferably renaming it to something more descriptive, like `simply-party`.
 
-# SERVER SIDE
-Starting off with the server side:
-1. open the server folder
-2. open the folder in terminal
-
--> on windows 11: right click and click "Open in Terminal"
-
--> on windows 10: open cmd and use the command "cd PATH_TO_SERVER_FOLDER" and insert the path to your ...\notitg-party-main\server as the PATH_TO_SERVER_FOLDER placeholder
-
-3. inside the terminal, run the following commands (lines with a $ in front, but run them without the $):
-
-`$ go mod tidy`
-
-`$ go run .`
-
-(if you want to use a different port than the default 8080 port, you can add a --port=YOUR_DESIRED_PORT at the end of the last command, if you do this, also change the port from 8080 to your desired port everywhere in the following)
-
-4. now that the server is set up, set up a port forward to allow others to find your machine on the worldwide web.
-
-This can be done in different ways:
-  1. The easy way would be downloading ngrok and using it by setting up a tcp server with the desired port with the command "ngrok tcp 8080"
-  2. The more complex way and also less secure but with unlimited data transfer would be going to your routers setting and setting up a port forward using the tcp protocol on your desired port (default 8080)
-(or using a third party app that sets up a port forward for you, I personally have no recommendations)
+Then, you can either switch to the theme using Simply Love's `Select Theme` option, or by editing `Data/GamePrefs.ini`.
 
 > [!note]
-> The way with ngrok gives you a domain looking like tcp://7.tcp.eu.ngrok.io:13554 where you have to strip the "tcp://" part and replace it with "http://", so your domain should now look like http://7.tcp.eu.ngrok.io:13554, which you will need for the client side of the party participants (all people playing together with you)
+> If your default Simply Love theme folder isn't named `simply-love-notitg`, go into this theme's `metrics.ini` and replace `Global.FallbackTheme` to your Simply Love folder name.
+> ```ini
+> # notitg-party/theme/metrics.ini
+> [Global]
+> FallbackTheme=simply-love-notitg # Change this one
+> ```
 
-> [!warning]
-> keep in mind that if you only own a free account for ngrok, your data limit will be capped at 2GB tranferred data (haven't tested but this application should be very minimalistic with data consumption)
+## Server
+Either download a build from [the releases page](https://github.com/Jaezmien/notitg-party/releases), or [build it yourself](https://github.com/Jaezmien/notitg-party/blob/main/Makefile) (follow the [README](https://github.com/Jaezmien/notitg-party/blob/main/README.md)).
 
-# CLIENT SIDE
-Now that you set up the server side, you need to connect the individual clients to the network, follow these steps:
-1. open the client folder
-2. open folder in terminal (like above in the server side but this time for the client folder)
-3. inside the terminal, run the following commands (lines with a $ in front, but run them without the $):
-```bash 
-$ go mod tidy
-# now you have to scan your song folder, locate your notITG Songs folder (...\notITG\Songs)
-$ go run . --hash="Path to your Songs folder"
-# (on the first run, you have to run the above command twice as it will first create an empty blacklist.ini file, so you have to run the real hashing sequence after it's creation)
-$ go run . --username="Your desired Username" --server="http://your.server:port"
-# referring to the example ngrok domain from before, inside the server flag, you would insert "http://7.tcp.eu.ngrok.io:13554", so now the flag looks like --server="http://7.tcp.eu.ngrok.io:13554"
-(no worries about the port being different, this is a specific port that was created for you to access the ngrok tunnel, your server is still on the port 8080)
-# referring to port forwarding, on the host's computer (the one running the server) go to https://whatismyipaddress.com/ and copy the server's public IPv4 adress. After that, add "http://" in front and ":8080" after your IP address, so the server flag with the IP should look like this (with a different IPv4-Address) --server="http://0.0.0.0:8080"
-
-# refer to the README.md file for the whole list of additional flags, if needed
-# Do this for every single client (also the server host, if the computer it runs on, will participate)
+Open up a terminal, navigate to the directory where the server binary is located, and run the binary.
+```console
+; # Linux
+; If you're using a pre-built binary
+$ ./server-linux-amd64
+; If you're running it from source
+$ go run .
+```
+```cmd
+rem # Windows
+rem If you're using a pre-built binary
+C:\Users\user\Desktop> server-windows-amd64.exe
+rem If you're running it from source
+C:\Users\user\Desktop> go run .
 ```
 
-Also, if you are doing this for the first time, copy the "theme" folder from the "notitg-party-main" folder and copy it into your notITG "Themes" folder and preferably rename it to something like "notITG-party"
+> [!note]
+> By default, the server runs at port `8080`. If you want to change the port, use the `--port` flag.
+> ```console
+> ; Run on port 9000 instead.
+> $ ./server-linux-amd64 --port 9000
+> ```
 
----
+If you want others to connect to your server, you can:
+1. Use your local IP (if playing on a local network)
+2. Use a tunneling service (Cloudflare Tunnels, ngrok, etc.)
+3. Use port forwarding with a static IP (unsafe)
 
-Now that you are finished with the setup, open your notITG application with the provided theme selected (equipping it should give a lemonade log in the client console, saying "....NotITG has initialized!", instead of it saying that NotITG is still initializing)
-go to the lobby tab and enter it, the person who wants to pick the song, that the party will play, should press the button "CREATE ROOM" by just clicking ENTER/START again. It will provide a room name in the top right, where people can join inside of the lobby tab, by selecting the lobby and joining.
-Once you got that done, everyone is in, let the owner select a song (that everyone in the party has in their Songs list, else the one without the song (or a different version of it) will be marked reddish orange)
-All press the up arrow to mark themselves as ready, the lobby owner presses start and you all have fun :D
+## Client
+Same preparation as [setting up the server](#server-setup), either build the binary or download it from the releases page.
 
----
+First, you'll need to scan your song directories. This will produce hashes that will be used to check if you have a song. **For confidentiality purposes, no identifiable information will be sent to the server.** An option to blacklist certain files or folders is available.
 
-This guide is written by @ultraameise, thank you! - 🐄
+Run the command once first.
+```console
+$ ./client-linux-amd64
+; You can assume how it goes in Windows, or if you're running from source.
+```
+This will produce a `blacklist.ini` that you can use to blacklist files and folders. The format is the same as the one in `Data/StepMania.ini` of NotITG.
+
+Next, you can start scanning your Songs folder.
+```console
+$ ./client-linux-amd64 --hash="<Insert path to your Songs/ folder>"
+```
+If it produces a `cache.db` file, then you have done it correctly.
+
+Now, you can start running the client.
+```console
+$ sudo ./client-linux-amd64 --username="Your Name" --server="http://your.server:8080"
+```
+> [!warning]
+> In Linux, `sudo` is required for reading/writing memory. Make sure you trust the server you're connecting to.
+
+If NotITG is running, you should see a `Client has connected!` message pop up. Congratulations! NotITG Party is now successfully running. 🎉
+
+# Playing a Match
+
+In the Main Menu, you should notice a new option have replace Edit Mode: `Lobby`. Select this option to switch to the lobby screen.
+
+## Lobby
+This screen displays the current available rooms, and allow you to create your own room. To navigate, use `UP` and `DOWN` to highlight your selection, and `START` to select.
+
+## Room
+Once in a room, you can see the room's title, and the room's id on the top right corner.
+
+If you're the creator of a room, you're automatically set the `Host`. If the `Host` leaves a room, a random player is selected to be the next host, or the room is disbanded.
+
+The `Host` can select a song by pressing `START`, and navigating the song select wheel as normal.
+
+Once a song has been picked, all players can press `UP` to get ready for the match. Once every player is ready (or the only ones not ready are players without the song), the `Host` can press `START` again to start the match.
+
+> [!note]
+> If the motions, or song preview is annoying you, you can disable it within the `Options > Party Options` menu.
+
+## Gameplay
+Once in-game, the current player leaderboard is shown on the top edge of the screen. The current user is indicated by the `Gold` color, and the player on the `Left` is the current highest scoring player.
+
+> [!note]
+> The leaderboard can be disabled, or moved to the bottom of the screen within the `Options > Party Options` menu.
+
+## Evaluation
+Once all players are finished can the evaluation screen be fully shown.
+
+The players are listed on the right side of the screen, and the current highlighted player's scores are shown on the left side. You can scroll on the list by pressing `UP` or `DOWN`.
+
+If you are currently highlighting your own score, you can view your offset plot by pressing `LEFT` or `RIGHT`.
+
+Press `START` to return to the room.
