@@ -56,7 +56,7 @@ If you want others to connect to your server, you can:
 ## Client
 Same preparation as [setting up the server](#server-setup), either build the binary or download it from the releases page.
 
-NotITG multiplayer works by having the clients match their song hashes against the host's version of the file. The client will create a hash of the following:
+NotITG multiplayer works by having the clients match their song hashes against the host's version of the file. The client will create a hash using the following:
 - The `.sm` file
 - All `.lua`, `.xml`, and `.ini` files
 
