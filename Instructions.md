@@ -1,5 +1,8 @@
 🧹 Here's some tidier instructions! 🐄
 
+> [!warning]
+> The instructions will assume the latest development version available, some features might not be present in the prebuilt binaries!
+
 # Setting up the program
 
 ## Theme
