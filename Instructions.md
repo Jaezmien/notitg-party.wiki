@@ -61,7 +61,7 @@ NotITG multiplayer works by having the clients match their song hashes against t
 - All `.lua`, `.xml`, and `.ini` files
 
 > [!note]
-> If all goes well, the name of the pack/song will not matter much.
+> If all goes well, the name of the pack/song folder will not matter much.
 
 If your directory doesn't have a `cache.db`, running the program will immediately prompt you for your NotITG `Songs/` directory. If you have a folder/file that you don't want to be cached (thus, the client will not acknowledge it), the program will create a `blacklist.ini` and wait for your input before scanning the song folder.
 
