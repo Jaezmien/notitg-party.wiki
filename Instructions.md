@@ -56,22 +56,20 @@ If you want others to connect to your server, you can:
 ## Client
 Same preparation as [setting up the server](#server-setup), either build the binary or download it from the releases page.
 
-First, you'll need to scan your song directories. This will produce hashes that will be used to check if you have a song. **For confidentiality purposes, no identifiable information will be sent to the server.** An option to blacklist certain files or folders is available.
+NotITG multiplayer works by having the clients match their song hashes against the host's version of the file. The client will create a hash of the following:
+- The `.sm` file
+- All `.lua`, `.xml`, and `.ini` files
 
-To start scanning your Songs folder, run the following command.
-```console
-$ ./client-linux-amd64 --hash="<Insert path to your Songs/ folder>"
-```
 > [!note]
-> If `blacklist.ini` is missing, the program will pause, create the file, and wait for your input before continuing with scanning the Songs folder.
+> If all goes well, the name of the pack/song will not matter much.
 
-If it produces a `cache.db` file, then you have done it correctly.
+If your directory doesn't have a `cache.db`, running the program will immediately prompt you for your NotITG `Songs/` directory. If you have a folder/file that you don't want to be cached (thus, the client will not acknowledge it), the program will create a `blacklist.ini` and wait for your input before scanning the song folder.
 
 Now, you can start running the client.
 ```console
-$ sudo ./client-linux-amd64 --username="Your Name" --server="http://your.server:8080"
+$ sudo ./client-linux-amd64 --server="http://your.server:8080"
 ; example: Cloudflared Tunnel
-$ sudo ./client-linux-amd64 --username="Your Name" --server="https://four-random-words-here.trycloudflare.com"
+$ sudo ./client-linux-amd64 --server="https://four-random-words-here.trycloudflare.com"
 ```
 
 > [!note]
@@ -81,7 +79,9 @@ $ sudo ./client-linux-amd64 --username="Your Name" --server="https://four-random
 > [!warning]
 > In Linux, `sudo` is required for reading/writing memory. Make sure you trust the server you're connecting to.
 
-If NotITG is running, you should see a `Client has connected!` message pop up. Congratulations! NotITG Party is now successfully running. 🎉
+You should see a `client is ready!` message pop up on the console. And if NotITG is running, you should see a `Client has connected!` message show up briefly.
+
+Congratulations! NotITG Party is now successfully running. 🎉
 
 # Playing a Match
 
